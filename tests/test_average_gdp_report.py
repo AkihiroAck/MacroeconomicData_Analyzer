@@ -50,9 +50,9 @@ def test_average_gdp_report_sorted(sample_files: list[str]) -> None:
     """
     output = run_report(sample_files, "average-gdp")
 
-    assert "avg_gdp" in output
+    assert "gdp" in output
 
-    # Expect sorted by avg_gdp desc: United States, China, Germany
+    # Expect sorted by gdp desc: United States, China, Germany
     us_pos = output.find("United States")
     china_pos = output.find("China")
     germany_pos = output.find("Germany")

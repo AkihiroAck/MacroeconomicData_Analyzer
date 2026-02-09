@@ -3,9 +3,10 @@ from __future__ import annotations
 from collections.abc import Iterable
 
 from data import CountryRow
+from reports.types import ReportResult
 
 
-def report_average_gdp(rows: Iterable[CountryRow]) -> list[list[object]]:
+def report_average_gdp(rows: Iterable[CountryRow]) -> ReportResult:
     """
     Генерирует отчет о среднем ВВП по странам.
 
@@ -20,8 +21,8 @@ def report_average_gdp(rows: Iterable[CountryRow]) -> list[list[object]]:
 
     report_rows: list[list[object]] = []
     for country, values in totals.items():
-        avg_gdp = sum(values) / len(values)
-        report_rows.append([country, avg_gdp])
+        gdp = sum(values) / len(values)
+        report_rows.append([country, gdp])
 
     report_rows.sort(key=lambda item: item[1], reverse=True)
-    return report_rows
+    return ReportResult(headers=["country", "gdp"], rows=report_rows)

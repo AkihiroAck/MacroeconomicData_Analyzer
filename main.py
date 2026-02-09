@@ -40,11 +40,11 @@ def run_report(file_paths: Sequence[str], report_name: str) -> str:
 	"""
 	rows = load_rows(file_paths)
 	report_fn = REPORTS[report_name]
-	report_rows = report_fn(rows)
+	report_result = report_fn(rows)
 
-	headers = ["#", "country", "avg_gdp"]
+	headers = [report_result.index_header, *report_result.headers]
 	return tabulate(
-		report_rows,
+		report_result.rows,
 		headers=headers,
 		tablefmt="simple_outline",
 		floatfmt=".2f",
